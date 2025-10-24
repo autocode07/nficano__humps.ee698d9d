@@ -183,20 +183,7 @@ def _process_keys(str_or_iter, fn):
         return str_or_iter
 
 
-def _fix_abbrevations(string):
-    """
-    Rewrite incorrectly cased acronyms, initialisms, and abbreviations,
-    allowing them to be decamelized correctly. For example, given the string
-    "APIResponse", this function is responsible for ensuring the output is
-    "api_response" instead of "a_p_i_response".
-
-    :param string: A string that may contain an incorrectly cased abbreviation.
-    :type string: str
-    :rtype: str
-    :returns:
-        A rewritten string that is safe for decamelization.
-    """
-    return ACRONYM_RE.sub(lambda m: m.group(0).title(), string)
+ACRONYM_RE = re.compile(r"([A-Z]+)$|([A-Z]+)(?=[A-Z0-9])")
 
 
 def separate_words(string, separator="_"):
