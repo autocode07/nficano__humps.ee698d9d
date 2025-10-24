@@ -40,8 +40,6 @@ def pascalize(str_or_iter):
         return _process_keys(str_or_iter, pascalize)
 
     s = str(str_or_iter)
-    if s.isnumeric():
-        return str_or_iter
 
     if s.isupper():
         return str_or_iter
