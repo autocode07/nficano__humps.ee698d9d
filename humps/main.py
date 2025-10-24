@@ -107,14 +107,9 @@ def decamelize(str_or_iter):
     :returns:
         snake cased string, dictionary, or list of dictionaries.
     """
-    if isinstance(str_or_iter, (list, Mapping)):
-        return _process_keys(str_or_iter, decamelize)
 
     s = str(str_or_iter)
     if s.isnumeric():
-        return str_or_iter
-
-    if s.isupper():
         return str_or_iter
 
     return separate_words(_fix_abbrevations(s)).lower()
