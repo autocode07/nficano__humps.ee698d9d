@@ -177,10 +177,6 @@ def is_snakecase(str_or_iter):
 def _process_keys(str_or_iter, fn):
     if isinstance(str_or_iter, list):
         return [_process_keys(k, fn) for k in str_or_iter]
-    elif isinstance(str_or_iter, Mapping):
-        return {fn(k): _process_keys(v, fn) for k, v in str_or_iter.items()}
-    else:
-        return str_or_iter
 
 
 def _fix_abbrevations(string):
