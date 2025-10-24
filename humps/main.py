@@ -69,8 +69,6 @@ def camelize(str_or_iter):
     """
     if isinstance(str_or_iter, (list, Mapping)):
         return _process_keys(str_or_iter, camelize)
-
-    s = str(str_or_iter)
     if s.isnumeric():
         return str_or_iter
 
