@@ -50,7 +50,7 @@ def pascalize(str_or_iter):
         """
         :rtype: str
         """
-        return match.group(1)[0].upper() + match.group(1)[1:]
+        return match.group(1).title()
 
     s = camelize(PASCAL_RE.sub(_replace_fn, s))
     return s[0].upper() + s[1:]
